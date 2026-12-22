@@ -1,5 +1,5 @@
 import { deflateSync } from 'node:zlib';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 function canvas(width,height){
  const pixels=new Uint32Array(width*height), c={width,height,pixels};
@@ -304,117 +304,19 @@ function png(width,height,pixels){
  }
  return Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',header),chunk('PLTE',palette),chunk('tRNS',alpha),chunk('IDAT',deflateSync(raw,{level:9})),chunk('IEND',Buffer.alloc(0))])
 }
-function makePreview(){
- const w=1152,h=336,pixels=new Uint32Array(w*h).fill(0xff1d1b1b);
- for(let i=0;i<3;i++){
-  const src=compose(i*SPAN+[2570,1720,1430][i],0)[1];
-  for(let y=0;y<320;y++)for(let x=0;x<384;x++){
-   const v=src.pixels[y*src.width+51+x];if((v>>>24)>84)pixels[(y+8)*w+384*i+x]=v|0xff000000
-  }
- }
- return png(w,h,pixels)
-}
-function makeCss(){
- const starts=[],ends=[];
- const percent=x=>Number(x.toFixed(7))+'%';
- const split=100*(300-1.6)/300;
- for(let i=0;i<50;i++){
-  starts.push(percent(i*split/50));
-  ends.push(percent((i+1)*split/50-.0001))
- }
- return `@property --rcr-t3-capi-movimiento {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 0%;
-}
-@keyframes rcr-t3-capi-movimiento {
-  ${starts.join(', ')} {
-    --rcr-t3-capi-movimiento: 0%;
-    animation-timing-function: steps(60, jump-none);
-  }
-  ${ends.join(', ')} {
-    --rcr-t3-capi-movimiento: 78.6666667%;
-    animation-timing-function: step-end;
-  }
-  ${percent(split)} {
-    --rcr-t3-capi-movimiento: 80%;
-    animation-timing-function: steps(16, jump-none);
-  }
-  100% { --rcr-t3-capi-movimiento: 100%; }
-}
-@keyframes rcr-t3-capi-derecha {
-  0%, 100% { --rcr-t3-capi-izquierda: 0%; --rcr-t3-capi-derecha: 14.2857143%; }
-  33.3333333% { --rcr-t3-capi-izquierda: 37.5%; --rcr-t3-capi-derecha: 57.1428571%; }
-  66.6666667% { --rcr-t3-capi-izquierda: 75%; --rcr-t3-capi-derecha: 100%; }
-}
-:root {
-  --rcr-t3-capi-izquierda: 0%;
-  --rcr-t3-capi-derecha: 14.2857143%;
-}
-@media (prefers-reduced-motion: no-preference) {
-  :root {
-    animation: rcr-t3-capi-movimiento 300s linear infinite, rcr-t3-capi-derecha 900s step-end infinite;
-  }
-}
-[data-slot="sidebar-inner"], [data-workspace-area="conversation"] {
-  position: relative;
-}
-[data-slot="sidebar-inner"] {
-  background-image: radial-gradient(circle, #ffffff0a 0.8px, transparent 1px);
-  background-size: 6px 6px;
-}
-[data-slot="sidebar-inner"]::after, [data-workspace-area="conversation"]::after {
-  content: "";
-  position: absolute;
-  display: block;
-  background-image: var(--theme-background-image, none);
-  background-position-x: var(--rcr-t3-capi-movimiento, 0%);
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  pointer-events: none;
-  user-select: none;
-}
-[data-slot="sidebar-inner"]::after {
-  width: min(100%, 274px);
-  aspect-ratio: 192 / 80;
-  left: 50%;
-  bottom: 44px;
-  transform: translateX(-50%);
-  background-size: 7600% 900%;
-  background-position-y: var(--rcr-t3-capi-izquierda);
-}
-[data-slot="sidebar-inner"] [data-slot="sidebar-footer"] {
-  margin-top: 114px;
-}
-[data-workspace-area="conversation"]::after {
-  right: 4px;
-  bottom: 64px;
-  width: min(25%, 20vw, 384px);
-  aspect-ratio: 192 / 160;
-  background-size: 7600% 450%;
-  background-position-y: var(--rcr-t3-capi-derecha);
-}
-[data-workspace-area="conversation"]:has([data-message-role], [data-thread-terminal-drawer]:not([hidden]))::after {
-  display: none;
-}
-@media (max-width: 760px), (max-height: 520px) {
-  [data-workspace-area="conversation"]::after { display: none; }
-}
-@media (max-height: 520px) {
-  [data-slot="sidebar-inner"]::after { display: none; }
-  [data-slot="sidebar-inner"] [data-slot="sidebar-footer"] { margin-top: 0; }
-}
-`;
-}
-function theme(css){
- return {version:1,name:"RCR T3 Capi Theme",appearance:"dark",canvas:"#1b1b1d",accent:"#e5f447",colors:{chrome:"#121214",sidebar:"#121214",toolbar:"#121214",sidebarBorder:"#29292c",surface:"#222226",surfaceRaised:"#29292e",input:"#29292e",accentForeground:"#18191b",focus:"#e5f447",text:"#f4f3ee",textMuted:"#b4b4bb",border:"#38383e"},css}
-}
-
-const css=makeCss();
-const outputs=[
- ['rcr-t3-capi.json',JSON.stringify(theme(css),null,2)+'\n'],
- ['rcr-t3-capi.png',makeAtlas()],
- ['rcr-t3-capi-vista.png',makePreview()],
- ['rcr-t3-capi.css',css]
-];
-for(const [name,contents] of outputs) writeFileSync(new URL(name,import.meta.url),contents);
+const local=name=>new URL(name,import.meta.url);
+const css=readFileSync(local('rcr-t3-capi.css'),'utf8').replaceAll('\r\n','\n');
+const theme={
+ version:1,name:'RCR T3 Capi Theme',appearance:'dark',canvas:'#1b1b1e',accent:'#f5d842',
+ colors:{
+  chrome:'#101011',sidebar:'#101011',toolbar:'#0a0a0c',sidebarBorder:'#222222',sidebarRowActive:'#f5d842',
+  surface:'#222226',surfaceRaised:'#28292d',input:'#28292d',
+  accentForeground:'#0a0a0c',focus:'#f5d842',
+  messageSurface:'#f5d842',messageForeground:'#0a0a0c',
+  messageAction:'#f5d842',messageActionForeground:'#0a0a0c',messageActionHover:'#f8e16b',
+  text:'#f4f3ee',textMuted:'#b4b4bb',border:'#38383e'
+ },
+ css
+};
+writeFileSync(local('rcr-t3-capi.json'),JSON.stringify(theme,null,2)+'\n');
+writeFileSync(local('rcr-t3-capi.png'),makeAtlas());

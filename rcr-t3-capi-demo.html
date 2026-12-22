@@ -4,46 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RCR T3 Capi Theme</title>
-<link rel="stylesheet" href="rcr-t3-capi.css">
 <style>
+*{box-sizing:border-box}
 :root{--theme-background-image:url("rcr-t3-capi.png");color-scheme:dark}
-body{margin:0 auto;padding:clamp(12px,4vw,48px);max-width:980px;background:#121214;color:#fff4ea;font:16px/1.5 system-ui,sans-serif}
-h1{font-size:clamp(22px,4vw,36px);margin:0}
-p{color:#d0c6c2;margin:8px 0 24px}
-main{display:grid;grid-template-columns:38.5% 61.5%;overflow:hidden;border:1px solid #484041;border-radius:16px}
-aside,section{background:#121214;aspect-ratio:274/383}
-section{aspect-ratio:438/383;background:#1b1b1d}
-main [data-slot="sidebar-inner"]::after{display:block;width:100%;bottom:11.49%}
-main [data-workspace-area="conversation"]::after{display:block;width:87.67%;right:.7%;bottom:10%}
-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0}
-button{color:inherit;background:#262324;border:1px solid #564c48;border-radius:9px;padding:10px 16px;cursor:pointer;font:inherit}
-button:hover,button:focus-visible,button[aria-pressed=true]{color:#231d1c;background:#ffc7b6}
-input{width:100%;accent-color:#ffc7b6}
-</style></head>
+body{margin:0;background:#1b1b1e;color:#e4e4e7;font:13px/1.5 ui-monospace,Consolas,monospace}
+#app{display:flex;height:100vh;min-height:560px}
+[data-slot="sidebar-inner"]{width:322px;flex:none;display:flex;flex-direction:column;background-color:#101011;color:#b6b6bb;border-right:2px solid #0a0a0c}
+[data-slot="sidebar-inner"] h1{font:700 14px system-ui,sans-serif;color:#f4f4f5;margin:0;padding:14px}
+ul{list-style:none;margin:0;padding:0 4px;flex:1}
+[data-testid]{height:74px;padding:7px 12px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+[data-testid] b{font-size:14.5px;font-weight:500;color:#a8a8a8}
+[data-slot="sidebar-footer"]{padding:12px 14px}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+[data-chat-header]{height:40px;padding:7px 14px;background:#0a0a0c}
+section{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px}
+[data-user-message-bubble]{align-self:flex-end;max-width:85%;padding:8px 13px;border-radius:14px;background:#f5d842;color:#0a0a0c}
+a{color:#f5d842}
+form{padding:0 18px 20px}
+form>div{position:relative}
+[data-chat-composer-main-surface]{position:relative;z-index:10;height:108px;padding:15px;border-radius:18px;background:var(--chat-composer-glass-surface);color:#8d8d93}
+button{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border:0;border-radius:50%;background:#f5d842;color:#0a0a0c;font-weight:700}
+@media(max-width:640px){[data-slot="sidebar-inner"]{display:none}}
+</style>
+<link rel="stylesheet" href="rcr-t3-capi.css">
+</head>
 <body>
-<h1>RCR T3 Capi Theme</h1>
-<p>Las dos esquinas reproducen el mismo ciclo. En esta demo cada pareja cambia a los 6 segundos.</p>
-<main><aside data-slot="sidebar-inner"></aside><section data-workspace-area="conversation"></section></main>
-<nav><button id="play">Pausar</button><button data-k="0">Brote</button><button data-k="1">Paseo</button><button data-k="2">Pancita</button><button id="next">Ver cambio</button></nav>
-<input id="time" type="range" min="0" max="22799" value="0" aria-label="Tiempo de la animación">
-<script>
-const root=document.documentElement;
-const slider=document.querySelector('#time'),play=document.querySelector('#play');
-const scenes=[...document.querySelectorAll('[data-k]')];
-root.style.animation='none';
-let t=0,running=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-function paint(){
- const k=Math.floor(t/7600),i=Math.floor((t%7600)/100);
- root.style.setProperty('--rcr-t3-capi-movimiento',(100*i/75)+'%');
- root.style.setProperty('--rcr-t3-capi-izquierda',(k*37.5)+'%');
- root.style.setProperty('--rcr-t3-capi-derecha',((1+3*k)*100/7)+'%');
- scenes.forEach((v,n)=>v.setAttribute('aria-pressed',String(n===k)));
- slider.value=t;play.textContent=running?'Pausar':'Reanudar';
-}
-play.onclick=()=>{running=!running;paint()};
-slider.oninput=()=>{running=false;t=Number(slider.value);paint()};
-scenes.forEach((b,k)=>b.onclick=()=>{t=k*7600;running=true;paint()});
-document.querySelector('#next').onclick=()=>{t=Math.floor(t/7600)*7600+5500;running=true;paint()};
-paint();setInterval(()=>{if(running&&!document.hidden){t=(t+100)%22800;paint()}},100);
-</script>
+<div id="app">
+<aside data-slot="sidebar-inner"><h1>T3 Capi Theme</h1>
+<ul>
+<li data-thread-item><div data-testid="sidebar-row-card"><span>Proyecto</span><b>Revisar los tests</b><span>local</span></div></li>
+<li data-thread-item><div data-testid="sidebar-row-card" aria-current="page"><span>Capibaras</span><b>Tema en pixel art</b><span>local</span></div></li>
+<li data-thread-item><div data-testid="sidebar-row-card"><span>Proyecto</span><b>Ideas para la web</b><span>local</span></div></li>
+</ul>
+<div data-slot="sidebar-footer">Ajustes</div></aside>
+<main><header data-chat-header>Tema en pixel art</header>
+<section><div data-user-message-bubble>&iquest;D&oacute;nde duerme Ovillo?</div><div>Encima del campo de escritura, sin tapar la l&iacute;nea. Siesta descansa en la <a>barra lateral</a>.</div></section>
+<form data-chat-composer-form="true" onsubmit="return false"><div><div data-chat-composer-main-surface="true">Escribe un mensaje<button aria-label="Enviar">&uarr;</button></div></div></form>
+</main></div>
 </body></html>
