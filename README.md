@@ -1,10 +1,10 @@
 # T3 Capi Theme
 
-Tema oscuro y ámbar para T3 Code con dos capibaras en pixel art. Siesta descansa en la barra lateral y Ovillo duerme encima del campo de escritura.
+Tema oscuro y ámbar para T3 Code con una capibara en pixel art. Ovillo duerme encima del campo de escritura.
 
-![Demo del tema con Siesta en la barra lateral y Ovillo sobre el campo de escritura](rcr-t3-capi-vista.png)
+![Demo del tema con Ovillo sobre el campo de escritura](rcr-t3-capi-vista.png)
 
-Las dos respiran y sueñan en un ciclo de 6 segundos, sin transiciones ni cambios de figura. Con la preferencia del sistema para reducir el movimiento se quedan quietas.
+Respira y sueña en un ciclo de 6 segundos, sin transiciones ni cambios de figura. Con la preferencia del sistema para reducir el movimiento se queda quieta.
 
 ## Probar sin instalar
 
@@ -14,7 +14,7 @@ Las dos respiran y sueñan en un ciclo de 6 segundos, sin transiciones ni cambio
 
 ### Importar un solo archivo
 
-En **Settings → Appearance → Add theme**, elige [rcr-t3-capi-importar.json](rcr-t3-capi-importar.json) o pega su contenido. Ya lleva los dibujos dentro.
+En **Settings → Appearance → Add theme**, elige [rcr-t3-capi-importar.json](rcr-t3-capi-importar.json) o pega su contenido. Ya lleva el dibujo dentro.
 
 ### Copiar los archivos al servidor
 
@@ -24,7 +24,7 @@ En **Settings → Appearance → Add theme**, elige [rcr-t3-capi-importar.json](
 
 En Windows, la carpeta habitual es `%USERPROFILE%\.t3\userdata\themes`. En macOS y Linux es `~/.t3/userdata/themes/`. Si personalizaste el directorio de estado, usa su subcarpeta `themes`.
 
-Importar únicamente `rcr-t3-capi.json` deja fuera los dibujos. Consulta la [guía de apariencia de T3 Code](https://github.com/pingdotgg/t3code/blob/main/docs/user/appearance.md) para comprobar la compatibilidad con tu versión. La aplicación móvil utiliza su propio sistema de temas.
+Importar únicamente `rcr-t3-capi.json` deja fuera el dibujo. Consulta la [guía de apariencia de T3 Code](https://github.com/pingdotgg/t3code/blob/main/docs/user/appearance.md) para comprobar la compatibilidad con tu versión. La aplicación móvil utiliza su propio sistema de temas.
 
 ## Colores
 
@@ -44,6 +44,6 @@ La paleta se ha reconstruido a partir de capturas. En T3 Code hay dos diferencia
 
 - [rcr-t3-capi.css](rcr-t3-capi.css) contiene las reglas del tema. Edita este archivo para cambiar el diseño.
 - [rcr-t3-capi.mjs](rcr-t3-capi.mjs) contiene los dibujos, los fotogramas y la paleta. Con Node.js 22 o superior, `node rcr-t3-capi.mjs` regenera el JSON y el PNG. No instala ni activa el tema.
-- [rcr-t3-capi-importar.mjs](rcr-t3-capi-importar.mjs) genera el JSON con los dibujos incluidos. Ejecútalo después del anterior.
+- [rcr-t3-capi-importar.mjs](rcr-t3-capi-importar.mjs) genera el JSON con el dibujo incluido. Ejecútalo después del anterior.
 
-La hoja PNG conserva las seis capibaras del proyecto. El tema usa dos y las otras cuatro quedan disponibles para futuras variantes.
+La hoja PNG conserva las seis capibaras del proyecto. El tema usa una y las otras cinco quedan disponibles para futuras variantes.

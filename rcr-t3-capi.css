@@ -2,41 +2,14 @@
   --rcr-t3-capi-ambar: #f5d842;
   --rcr-t3-capi-contorno: #0a0a0c;
 }
-@keyframes rcr-t3-capi-siesta {
-  from { background-position-x: -33px; }
-  to { background-position-x: -11553px; }
-}
 @keyframes rcr-t3-capi-ovillo {
   from { background-position-x: -18px; }
   to { background-position-x: -5778px; }
 }
 
 [data-slot="sidebar-inner"] {
-  position: relative;
   background-image: radial-gradient(circle at 1px 1px, #1e1e1f 1px, transparent 1.2px);
   background-size: 6px 6px;
-}
-[data-slot="sidebar-inner"]::after,
-[data-chat-composer-form] :has(> [data-chat-composer-main-surface])::before {
-  content: "";
-  position: absolute;
-  display: block;
-  background-image: var(--theme-background-image, none);
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  pointer-events: none;
-  user-select: none;
-}
-[data-slot="sidebar-inner"]::after {
-  left: calc(50% - 62px);
-  bottom: 50px;
-  width: 124px;
-  height: 76px;
-  background-size: 14592px 720px;
-  background-position: -33px 0;
-}
-[data-slot="sidebar-inner"] [data-slot="sidebar-footer"] {
-  margin-top: 92px;
 }
 
 [data-testid="sidebar-row-card"] {
@@ -66,25 +39,28 @@
   box-shadow: 0 0 0 2px var(--rcr-t3-capi-contorno), 0 0 0 4px var(--rcr-t3-capi-ambar);
 }
 [data-chat-composer-form] :has(> [data-chat-composer-main-surface])::before {
+  content: "";
+  position: absolute;
+  display: block;
   z-index: 11;
   right: 34px;
   bottom: calc(100% + 4px);
   width: 58px;
   height: 38px;
+  background-image: var(--theme-background-image, none);
+  background-repeat: no-repeat;
   background-size: 7296px 360px;
   background-position: -18px -240px;
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-slot="sidebar-inner"]::after {
-    animation: rcr-t3-capi-siesta 6s steps(60) infinite;
-  }
   [data-chat-composer-form] :has(> [data-chat-composer-main-surface])::before {
     animation: rcr-t3-capi-ovillo 6s steps(60) infinite;
   }
 }
 @media (max-height: 520px) {
-  [data-slot="sidebar-inner"]::after,
   [data-chat-composer-form] :has(> [data-chat-composer-main-surface])::before { display: none; }
-  [data-slot="sidebar-inner"] [data-slot="sidebar-footer"] { margin-top: 0; }
 }
